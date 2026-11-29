@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 ###############################
 # Set up a fresh debian install
 ###############################
@@ -80,6 +80,20 @@ flatpak install --user \
   org.tenacityaudio.Tenacity \
   org.videolan.VLC \
   org.gnome.gThumb
+
+echo "Install VS Code"
+/bin/bash ./installers/debian/vscode.sh
+
+echo "Install Android Studio"
+sudo apt install qemu-system libvirt-daemon-system
+sudo apt install libtk-3-dev clang ninja-build
+sudo snap install android-studio --classic
+
+echo "Install Alacritty"
+sudo snap install alacritty --classic
+
+echo "Install Diligence"
+sudo snap install diligence
 
 echo "Next Steps:"
 echo "- Install Printer drivers: https://support.brother.com/g/b/downloadlist.aspx?c=us_ot&lang=en&prod=dcpt310_all&os=128"

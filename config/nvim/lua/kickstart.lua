@@ -702,6 +702,7 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
+    bashls = {},
     -- clangd = {},
     gopls = {},
     golangci_lint_ls = {
@@ -712,6 +713,17 @@ do
           'golangci-lint', 'run', '--output.json.path', 'stdout', '--show-stats=false', '--issues-exit-code=1',
         },
       },
+    },
+    pony_lsp = {
+      cmd = { 'pony-lsp' },
+      filetypes = { 'pony' },
+      root_markers = { 'corral.json', '.git' },
+      settings = {
+        ['pony-lsp'] = {
+          defines = {},
+          ponypath = {},
+        },
+      }
     },
     -- pyright = {},
     -- rust_analyzer = {},
@@ -776,7 +788,9 @@ do
   --    :Mason
   --
   -- You can press `g?` for help in this menu.
-  local ensure_installed = vim.tbl_keys(servers or {})
+  local ensure_installed = vim.tbl_filter(function(server)
+    return server ~= "pony_lsp" -- remove this from mason installation
+  end, vim.tbl_keys(servers or {}))
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
   })

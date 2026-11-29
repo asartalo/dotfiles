@@ -16,6 +16,7 @@
 export PATH=$PATH:$HOME/bin
 export PATH=/nix/var/nix/profiles/default/bin:$PATH
 export PATH=$HOME/.nix-profile/bin:$PATH
+export PATH=$HOME/dotfiles/bin:$PATH
 
 if [ -e $HOME/.nvm ]; then
   export NVM_DIR=$HOME/.nvm
