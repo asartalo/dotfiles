@@ -297,6 +297,24 @@ do
     end
   end
 
+  -- Crystal Treesitter
+  vim.api.nvim_create_autocmd("User", {
+    pattern = 'TSUpdate',
+    callback = function()
+      require('nvim-treesitter.parsers').crystal = {
+        install_info = {
+          url = 'https://github.com/crystal-lang-tools/tree-sitter-crystal',
+          -- path = '<ts-crystal-install-path>', -- if you want to use a local version instead
+          generate = false,
+          generate_from_json = false,
+          queries = 'queries/nvim'
+        },
+      }
+    end,
+  })
+
+  vim.treesitter.language.register("crystal", { "cr" })
+
   -- This autocommand runs after a plugin is installed or updated and
   --  runs the appropriate build command for that plugin if necessary.
   --
@@ -725,6 +743,16 @@ do
         },
       }
     },
+    crystal_lsp = {
+      cmd = { 'ameba-ls' },
+      filetypes = { 'crystal' },
+      root_markers = { 'shard.yml', '.git' },
+      settings = {
+        ['crystal_lsp'] = {
+          defines = {},
+        },
+      }
+    },
     -- pyright = {},
     -- rust_analyzer = {},
     --
@@ -789,7 +817,7 @@ do
   --
   -- You can press `g?` for help in this menu.
   local ensure_installed = vim.tbl_filter(function(server)
-    return server ~= "pony_lsp" -- remove this from mason installation
+    return server ~= "pony_lsp" and server ~= "crystal_lsp" -- remove this from mason installation
   end, vim.tbl_keys(servers or {}))
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
@@ -817,6 +845,7 @@ do
       local enabled_filetypes = {
         -- lua = true,
         -- python = true,
+        crystal = true,
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
@@ -835,6 +864,14 @@ do
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      crystal = { 'crystal' },
+    },
+    formatters = {
+      crystal = {
+        command = 'crystal',
+        args = { 'tool', 'format', '-' },
+        stdin = true,
+      },
     },
   }
 

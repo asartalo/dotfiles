@@ -102,13 +102,47 @@
       settings = {
         add_newline = true;
 
-        # character = {
-        #   success_symbol = 'false';
-        # };
+        character = {
+          success_symbol = "[►](bold green)";
+          error_symbol = "[●](bold red)";
+          vimcmd_symbol = "[■](bold green)";
+          vimcmd_replace_one_symbol = "[■](bold purple)";
+          vimcmd_replace_symbol = "[■](bold purple)";
+          vimcmd_visual_symbol = "[■](bold yellow)";
+        };
+        git_status = {
+          format = "([\\[$all_status$ahead_behind\\]]($style) )";
+          style = "red";
+          stashed = "\\$";
+          ahead = "⇡";
+          behind = "⇣";
+          up_to_date = "";
+          diverged = "⇕";
+          conflicted = "=";
+          deleted = "×";
+          renamed = "»";
+          modified = "!";
+          staged = "+";
+          untracked = "?";
+          typechanged = "";
+          worktree_added = "";
+          worktree_deleted = "";
+          worktree_modified = "";
+          worktree_typechanged = "";
+          index_added = "";
+          index_deleted = "";
+          index_modified = "";
+          index_typechanged = "";
+          ignore_submodules = false;
+          disabled = false;
+          use_git_executable = false;
+            };
 	      package.disabled = true;
         aws.disabled = true;
         gcloud.disabled = true;
         line_break.disabled = true;
+        format = "[╭─](bold grey) $username$hostname$localip$shlvl$singularity$kubernetes$nats$directory$vcsh$fossil_branch$fossil_metrics$git_branch$git_commit$git_state$git_metrics$git_status$hg_branch$hg_state$pijul_channel$docker_context$package$bun$c$cmake$cobol$cpp$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran$gleam$golang$gradle$haskell$haxe$helm$java$julia$kotlin$lua$maven$mojo$nim$nodejs$ocaml$odin$opa$perl$php$pulumi$purescript$python$quarto$raku$rlang$red$ruby$rust$scala$solidity$swift$terraform$typst$vlang$vagrant$xmake$zig$buf$guix_shell$nix_shell$conda$pixi$meson$spack$memory_usage$aws$gcloud$openstack$azure$scaleway$direnv$env_var$mise$crystal$custom$sudo$cmd_duration$line_break$jobs$battery$time$status$container$netns$os$shell
+[╰](bold grey)$character";
       };
     };
 

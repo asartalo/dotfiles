@@ -4,7 +4,7 @@
 ############################
 
 dir=~/dotfiles # dotfiles directory
-files="vim talon"    # list of files/folders to symlink in homedir
+files="vim talon zshrc"    # list of files/folders to symlink in homedir
 configs="nvim nix tmux zellij alacritty starship.toml"
 
 for file in $files; do
@@ -29,7 +29,7 @@ for confdir in $configs; do
 done
 
 echo "Detecting Operating System..."
-DETECTED_OS=$(./detect_os.sh)
+DETECTED_OS=$(./utils/detect_os.sh)
 if [[ $DETECTED_OS == "ubuntu" ]] || [[ $DETECTED_OS == "debian" ]]; then
   # Install compilers
   echo "Detected: $DETECTED_OS"
@@ -88,10 +88,9 @@ else
   echo "Start a new terminal session to use nix and run ./nix-continue.sh"
 fi
 
-# Install treesitter-cli for neovim
-echo "Installing tree-sitter-cli"
-cargo binstall tree-sitter-cli
+echo "Running Installers"
+apps="wget fnm ponyup starship zsh ohmyzsh tree-sitter-cli vscode"
 
-# Install fnm
-echo "Installing fnm"
-cargo binstall fnm
+for app in $apps; do
+  ./installers/debian/$app.sh
+done
