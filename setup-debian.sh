@@ -51,6 +51,7 @@ installers=(
   ponyup
 
   # other apps
+  firefox
   flatpak-apps
   diligence
   yt-dlp

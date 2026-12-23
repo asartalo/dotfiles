@@ -1,4 +1,4 @@
-#! /usr/bin/env bash
+#!/usr/bin/env bash
 
 echo "Enable unattended upgrades"
 sudo apt install -y unattended-upgrades &&

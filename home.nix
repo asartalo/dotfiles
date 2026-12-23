@@ -43,30 +43,15 @@
 
     # Packages that should be installed to the user profile.
     packages = with pkgs; [
-      bat # cat replacement written in Rust
-      cargo-binstall # for installing cargo/rust binaries
-      curl
       devenv # reproducible development environments
-      eza # ls replacement
-      fastfetch # replaces neofetch - show-off OS
       # exercism
-      gnupg # gpg
       home-manager
-      htop
       # lorri # Easy Nix shell
-      lua
       nh # nix helper
       # nix-output-monitor # provides the command nom works just like nix w/ better logs
       pay-respects # terminal command correction - alternative to thefuck
-      ripgrep # recursively searches directories for a regex pattern
       # silver-searcher # -- no longer maintained
-      skim # command-line fuzzy finder written in Rust
-      tree
       watchexec # directory and file watcher then run scripts
-      wget
-      which
-      yt-dlp
-      zi
 
       # custom
       (pkgs.callPackage ./fonts/fira-code-nf-complete.nix { })

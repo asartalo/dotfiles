@@ -2,5 +2,5 @@
 
 # Terminal alternative
 echo "Installing Alacritty"
-apt -y install cmake g++ pkg-config libfontconfig1-dev libxcb-xfixes0-dev libxkbcommon-dev python3 &&
+sudo apt -y install cmake g++ pkg-config libfontconfig1-dev libxcb-xfixes0-dev libxkbcommon-dev python3 &&
   cargo install alacritty

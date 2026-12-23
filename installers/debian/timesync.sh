@@ -1,4 +1,4 @@
-#! /usr/bin/env bash
+#!/usr/bin/env bash
 
 echo "Use timesync instead of ntp"
 sudo apt purge ntp &&

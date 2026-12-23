@@ -46,7 +46,6 @@ if [[ $TERM != "dumb" ]]; then
 fi
 
 alias -- vi=nvim
-alias -- wtf=fuck
 alias -- zel=zellij
 alias -- wget=wget2
 
