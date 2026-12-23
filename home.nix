@@ -136,8 +136,8 @@
           ignore_submodules = false;
           disabled = false;
           use_git_executable = false;
-            };
-	      package.disabled = true;
+        };
+        package.disabled = true;
         aws.disabled = true;
         gcloud.disabled = true;
         line_break.disabled = true;
