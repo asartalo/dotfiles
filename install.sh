@@ -13,7 +13,7 @@ for file in $files; do
     echo "$link exists. Skipping creating symlink."
   else
     echo "Creating symlink to $file in home directory."
-    ln -s $dir/$file ~/.$file
+    ln -s $dir/home/$file ~/.$file
   fi
 done
 
@@ -37,8 +37,8 @@ if [[ $DETECTED_OS == "ubuntu" ]] || [[ $DETECTED_OS == "debian" ]]; then
   sudo apt update
   sudo apt install \
     build-essential cmake curl pkg-config libfreetype6-dev libfontconfig1-dev \
-    libxcb-xfixes0-dev libxkbcommon-dev python3 libyaml-dev libpq-dev \
-    wl-clipboard
+    libreadline-dev libxcb-xfixes0-dev libxkbcommon-dev python3 libyaml-dev \
+    libpq-dev unzip wl-clipboard
 fi
 
 # Install rust and other tools
@@ -66,12 +66,6 @@ EOF
 )
 echo "$content" | tee "$HOME/.zshrc_home" > /dev/null
 
-# Install starship prompt if it's not already
-# NOTE: This is already handled by nix
-# if ! [[ $(which starship) ]]; then
-#   cargo install starship
-# fi
-
 # Install nix
 if ! [[ $(which nix) ]]; then
   if [[ $(grep Microsoft /proc/version) ]]; then
@@ -88,9 +82,9 @@ else
   echo "Start a new terminal session to use nix and run ./nix-continue.sh"
 fi
 
-echo "Running Installers"
-apps="wget fnm ponyup starship zsh ohmyzsh tree-sitter-cli vscode"
 
-for app in $apps; do
-  ./installers/debian/$app.sh
-done
+echo "===================="
+echo " Running Installers "
+echo "===================="
+
+bash "setup-$DETECTED_OS.sh"

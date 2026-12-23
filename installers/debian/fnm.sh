@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Like nvm but faster...
+# Install fnm
 echo "Installing fnm"
 cargo binstall fnm
 

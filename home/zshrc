@@ -57,7 +57,28 @@ export PATH="$PATH:$HOME/flutter/bin"
 export PATH="$PATH:$HOME/.pub-cache/bin"
 export PATH="$PATH:$HOME/.local/share/ponyup/bin"
 
-if ! [[ $(which fnm) ]]; then
+if [[ $(which fnm) ]]; then
   eval "$(fnm env --shell zsh)"
   eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
+if [[ $(which bat) ]]; then
+  batdiff() {
+      git diff --name-only --relative --diff-filter=d -z | xargs -0 bat --diff
+  }
+
+  # better man pages view
+  export MANPAGER="bat -plman" 
+
+  alias -g -- -h='-h 2>&1 | bat --language=help --style=plain'
+  alias -g -- --help='--help 2>&1 | bat --language=help --style=plain'
+fi
+
+if [[ $(which eza) ]]; then
+  alias -- ls=eza
+fi
+
+if [[ $(which pay-respects ) ]]; then
+  eval "$(pay-respects zsh)"
+  alias -- wtf=pay-respects
 fi
