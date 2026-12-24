@@ -16,6 +16,7 @@ args=(
   gufw # firewall
   htop
   lua5.4
+  liblua5.4-dev
   ripgrep
   tree
   wget2
@@ -23,5 +24,4 @@ args=(
 
 # The following command basically does:
 #   sudo apt -y install curl...
-sudo "${args}"
-
+sudo "${args[@]}"
