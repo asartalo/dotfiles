@@ -18,7 +18,7 @@ Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
   echo "$content" | sudo tee "/etc/apt/sources.list.d/contrib.sources" > /dev/null
 fi
 
-# sudo apt update
+sudo apt update
 
 installers=(
   # system setup
