@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
+set -e
+
 # Terminal alternative
 echo "Installing Alacritty"
-sudo apt -y install cmake g++ pkg-config libfontconfig1-dev libxcb-xfixes0-dev libxkbcommon-dev python3 &&
-  cargo install alacritty
+sudo snap install --classic alacritty
