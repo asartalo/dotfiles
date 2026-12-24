@@ -18,31 +18,32 @@ Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
   echo "$content" | sudo tee "/etc/apt/sources.list.d/contrib.sources" > /dev/null
 fi
 
-sudo apt update
+# sudo apt update
 
 installers=(
   # system setup
-  with-apt
-  unattended-upgrades
-  timesync
-  codecs
-  fonts
-  gufw
+  # with-apt
+  # unattended-upgrades
+  # timesync
+  # codecs
+  # fonts
+  # gufw
 
   # other package managers
-  flatpak
-  snap
-  cargo-binstall
+  # flatpak
+  # snap
+  # cargo-binstall
 
   # cli stuff
-  alacritty
-  zsh
-  ohmyzsh
-  starship
-  tree-sitter-cli
-  luarocks
-  skim
-  neovim
+  # alacritty
+  # zsh
+  # zellij
+  # starship
+  # tree-sitter-cli
+  # luarocks
+  # skim
+  # pay-respects
+  # neovim
 
   # development
   vscode
@@ -56,17 +57,18 @@ installers=(
   diligence
   yt-dlp
 )
+echo "$installers"
 
-for installer in $installers; do
-  /bin/bash ./installers/debian/$installer.sh
-done
+# for installer in "${installers[@]}"; do
+#   bash "./installers/debian/$installer.sh"
+# done
 
 all=(
   ohmyzsh
   go
 )
-for app in $all; do
-  /bin/bash ./installers/all/$app.sh
+for app in "${all[@]}"; do
+  bash "./installers/all/$app.sh"
 done
 
 
