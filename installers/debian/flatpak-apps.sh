@@ -9,7 +9,6 @@ flatpak install --user \
   net.ankiweb.Anki \
   org.blender.Blender \
   org.gimp.GIMP \
-  org.gnome.Boxes \
   org.kde.kdenlive \
   org.tenacityaudio.Tenacity \
   org.videolan.VLC \
