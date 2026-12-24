@@ -20,6 +20,8 @@ fi
 
 sudo apt update
 
+source "$HOME/dotfiles/paths.sh"
+
 installers=(
   # system setup
   with-apt

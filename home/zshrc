@@ -43,14 +43,7 @@ alias -- vi=nvim
 alias -- zel=zellij
 alias -- wget=wget2
 
-# Paths
-export PATH=$PATH:/usr/local/go/bin
-export PATH="$PATH:$(go env GOPATH)/bin"
-export PATH="$PATH:$HOME/.cargo/bin"
-export PATH="$PATH:$HOME/flutter/bin"
-export PATH="$PATH:$HOME/.pub-cache/bin"
-export PATH="$PATH:$HOME/.local/share/ponyup/bin"
-export PATH="$PATH:$HOME/.local/bin"
+source "$HOME/dotfiles/paths.sh"
 
 # Start zellij on start
 if [[ -z "$ZELLIJ" ]]; then
