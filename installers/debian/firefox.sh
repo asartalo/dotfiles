@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -e
+
 # Browser of choice
 echo "Installing Firefox"
 
@@ -27,8 +29,9 @@ if [ "$fingerprint" = "$expected" ]; then
   ' | sudo tee /etc/apt/preferences.d/mozilla
 
   # Install the foxes!
-  sudo apt update && sudo apt install firefox-devedition
-  sudo apt update && sudo apt install firefox
+  sudo apt update
+  sudo apt install -y firefox-devedition
+  sudo apt install -y firefox
 else
   printf '\nVerification failed: the fingerprint (%s) does not match the expected one.\n\n' "$fingerprint"
   exit 1

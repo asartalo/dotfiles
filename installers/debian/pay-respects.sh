@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 
 echo "Installing pay-respects"
-cargo binstall pay-respects
-cargo binstall pay-respects-module-runtime-rules
+cargo binstall -y pay-respects
+cargo binstall -y pay-respects-module-runtime-rules

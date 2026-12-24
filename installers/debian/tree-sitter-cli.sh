@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 
 echo "Installing tree-sitter-cli for neovim"
-cargo binstall tree-sitter-cli
+cargo binstall -y tree-sitter-cli
 

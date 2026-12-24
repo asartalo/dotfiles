@@ -2,4 +2,4 @@
 
 # alternative to grep
 echo "Installing skim"
-cargo install --locked skim
+cargo binstall --locked -y skim

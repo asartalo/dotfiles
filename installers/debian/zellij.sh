@@ -2,4 +2,4 @@
 
 # Terminal multiplexer (like tmux)
 echo "Installing zellij"
-cargo binstall zellij
+cargo binstall -y zellij

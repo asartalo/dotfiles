@@ -2,5 +2,5 @@
 
 # Install fnm
 echo "Installing fnm"
-cargo binstall fnm
+cargo binstall -y fnm
 

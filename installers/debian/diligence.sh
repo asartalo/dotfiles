@@ -2,5 +2,5 @@
 
 # My own task manager
 echo "Install Diligence"
-sudo snap install --edge diligence
+sudo snap install -y --edge diligence
 

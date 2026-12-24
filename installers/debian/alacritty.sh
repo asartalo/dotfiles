@@ -4,4 +4,4 @@ set -e
 
 # Terminal alternative
 echo "Installing Alacritty"
-sudo snap install --classic alacritty
+sudo snap install --classic -y alacritty

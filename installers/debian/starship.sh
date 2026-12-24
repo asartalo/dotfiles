@@ -3,4 +3,4 @@
 set -e
 
 echo "Installing starship"
-cargo binstall starship
+cargo binstall -y starship

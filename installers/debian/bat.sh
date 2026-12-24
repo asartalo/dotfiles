@@ -4,5 +4,5 @@ set -e
 
 # Alternative to cat
 echo "Installing bat"
-cargo binstall bat
+cargo binstall -y bat
 
