@@ -6,45 +6,6 @@ add_newline = true
 
 command_timeout = 1000
 
-[character] # The name of the module we are configuring is 'character'
-success_symbol = '[►](bold green)' # The 'success_symbol' segment is being set to '➜' with the color 'bold green'
-serror_symbol = '[●](bold red)'
-vimcmd_symbol = "[■](bold green)"
-vimcmd_replace_one_symbol = "[■](bold purple)"
-vimcmd_replace_symbol = "[■](bold purple)"
-vimcmd_visual_symbol = "[■](bold yellow)"
-
-# Disable the package module, hiding it from the prompt completely
-[package]
-disabled = true
-
-[git_status]
-format = '([\[$all_status$ahead_behind\]]($style) )'
-style = "red bold"
-stashed = '\$'
-ahead = "⇡"
-behind = "⇣"
-up_to_date = ""
-diverged = "⇕"
-conflicted = "="
-deleted = "×"
-renamed = "»"
-modified = "!"
-staged = "+"
-untracked = "?"
-typechanged = ""
-worktree_added = ""
-worktree_deleted = ""
-worktree_modified = ""
-worktree_typechanged = ""
-index_added = ""
-index_deleted = ""
-index_modified = ""
-index_typechanged = ""
-ignore_submodules = false
-disabled = false
-use_git_executable = false
-
 format = """[╭─](bold grey) $username\
 $hostname\
 $localip\
@@ -147,3 +108,42 @@ $netns\
 $os\
 $shell\
 [╰](bold grey)$character"""
+
+[character] # The name of the module we are configuring is 'character'
+success_symbol = '[►](bold green)' # The 'success_symbol' segment is being set to '➜' with the color 'bold green'
+serror_symbol = '[●](bold red)'
+vimcmd_symbol = "[■](bold green)"
+vimcmd_replace_one_symbol = "[■](bold purple)"
+vimcmd_replace_symbol = "[■](bold purple)"
+vimcmd_visual_symbol = "[■](bold yellow)"
+
+# Disable the package module, hiding it from the prompt completely
+[package]
+disabled = true
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "red bold"
+stashed = '\$'
+ahead = "⇡"
+behind = "⇣"
+up_to_date = ""
+diverged = "⇕"
+conflicted = "="
+deleted = "×"
+renamed = "»"
+modified = "!"
+staged = "+"
+untracked = "?"
+typechanged = ""
+worktree_added = ""
+worktree_deleted = ""
+worktree_modified = ""
+worktree_typechanged = ""
+index_added = ""
+index_deleted = ""
+index_modified = ""
+index_typechanged = ""
+ignore_submodules = false
+disabled = false
+use_git_executable = false
