@@ -66,7 +66,6 @@ for installer in "${installers[@]}"; do
 done
 
 all=(
-  ohmyzsh
   go
 )
 
