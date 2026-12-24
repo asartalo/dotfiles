@@ -22,28 +22,28 @@ fi
 
 installers=(
   # system setup
-  # with-apt
-  # unattended-upgrades
-  # timesync
-  # codecs
-  # fonts
-  # gufw
+  with-apt
+  unattended-upgrades
+  timesync
+  codecs
+  fonts
+  gufw
 
   # other package managers
-  # flatpak
-  # snap
-  # cargo-binstall
+  flatpak
+  snap
+  cargo-binstall
 
   # cli stuff
-  # alacritty
-  # zsh
-  # zellij
-  # starship
-  # tree-sitter-cli
-  # luarocks
-  # skim
-  # pay-respects
-  # neovim
+  alacritty
+  zsh
+  zellij
+  starship
+  tree-sitter-cli
+  luarocks
+  skim
+  pay-respects
+  neovim
 
   # development
   vscode
@@ -59,14 +59,15 @@ installers=(
 )
 echo "$installers"
 
-# for installer in "${installers[@]}"; do
-#   bash "./installers/debian/$installer.sh"
-# done
+for installer in "${installers[@]}"; do
+  bash "./installers/debian/$installer.sh"
+done
 
 all=(
   ohmyzsh
   go
 )
+
 for app in "${all[@]}"; do
   bash "./installers/all/$app.sh"
 done
